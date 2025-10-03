@@ -1,0 +1,201 @@
+/* This file contains all the custom styling for the InformaTrust application.
+    It works alongside Tailwind CSS to create the final look and feel.
+*/
+
+/* --- Base and Font Styles --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8F9FA; /* A light grey background */
+    color: #212529; /* Dark text color for readability */
+}
+
+/* --- Color Palette Variables --- */
+/* We define colors here to reuse them easily across the app. */
+:root {
+    --primary-blue: #0A2A4E; /* Deep blue for primary actions and headers */
+    --success-green: #198754; /* Green for success states (e.g., authentic news) */
+    --warning-red: #DC3545; /* Red for warnings (e.g., fake news) */
+    --off-white: #F8F9FA;
+    --dark-gray: #212529;
+}
+
+/* --- Login Page Specific Styles --- */
+
+/* Animated abstract background for the visual panel on the login page */
+.abstract-bg {
+    background-color: var(--primary-blue);
+    background-image: 
+        linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%), 
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%);
+    background-size: 20px 20px;
+    animation: move-bg 10s linear infinite; /* A slow, subtle animation */
+}
+
+@keyframes move-bg {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 20px; }
+}
+
+/* --- Dashboard Styles --- */
+
+/* Pulsing red dot for the "Live News" indicator */
+.live-dot {
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Custom scrollbar for the news feed for a cleaner look */
+.news-feed::-webkit-scrollbar {
+    width: 5px;
+}
+.news-feed::-webkit-scrollbar-track {
+    background: #e5e7eb;
+    border-radius: 10px;
+}
+.news-feed::-webkit-scrollbar-thumb {
+    background: #9ca3af;
+    border-radius: 10px;
+}
+.news-feed::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+}
+
+/* --- Result Modal Styles --- */
+
+/* Smooth fade-in and scale-up transition for the modal */
+.modal {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.modal.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none; /* Prevents interaction when hidden */
+}
+.progress-bar {
+    transition: width 0.5s ease-in-out; /* Animate the confidence score bar */
+}
+
+/* --- Chatbot Styles --- */
+
+#chatbot-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1000;
+}
+
+#chatbot-toggle {
+    background-color: var(--primary-blue);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+#chatbot-toggle:hover {
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+#chatbot-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 350px;
+    height: 500px;
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+}
+
+#chatbot-window.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+.chat-header {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 1rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.chat-input-container {
+    border-top: 1px solid #e5e7eb;
+    padding: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.chat-input {
+    flex-grow: 1;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.chat-input:focus {
+    border-color: var(--primary-blue);
+}
+
+.chat-send-button {
+    background-color: var(--primary-blue);
+    color: white;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.chat-send-button:hover {
+    background-color: #08213e; /* A slightly darker blue on hover */
+}
+
+.chat-message {
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    max-width: 80%;
+    line-height: 1.4;
+}
+
+.user-message {
+    background-color: var(--primary-blue);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 0.25rem; /* Creates a "speech bubble" tail */
+}
+
+.bot-message {
+    background-color: #f3f4f6; /* A light grey for the bot's messages */
+    color: #1f2937;
+    align-self: flex-start;
+    border-bottom-left-radius: 0.25rem; /* "Speech bubble" tail on the other side */
+}

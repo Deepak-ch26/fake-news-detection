@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InformaTrust - Truth Verification</title>
+    
+    <!-- Tailwind CSS (for styling utilities) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons (for icons like the shield and search) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDK (for Google Login) -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      
+        // Your web app's Firebase configuration
+        // IMPORTANT: Replace with your own Firebase project configuration from the Firebase console.
+        const firebaseConfig = {
+          apiKey: "AIzaSyApOnqE4JqLRpjtde-g4kCoRWdVg--QklY",
+          authDomain: "informatrust.firebaseapp.com",
+          projectId: "informatrust",
+          storageBucket: "informatrust.firebasestorage.app",
+          messagingSenderId: "646672237921",
+          appId: "1:646672237921:web:6af2249917caaf8651f120",
+          measurementId: "G-R3XQRJKQSQ"
+        };
+      
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        // Make Firebase functions available globally in your script.js
+        window.firebase = { auth, provider, signInWithPopup, onAuthStateChanged, signOut, GoogleAuthProvider };
+    </script>
+
+</head>
+<body class="antialiased">
+
+    <!-- ========== LOGIN PAGE ========== -->
+    <div id="login-page" class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+        <div class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl grid lg:grid-cols-2 overflow-hidden">
+            <!-- Left Side: Visual -->
+            <div class="hidden lg:flex flex-col items-center justify-center p-12 text-white abstract-bg">
+                <i data-lucide="shield-check" class="w-24 h-24 mb-4"></i>
+                <h1 class="text-3xl font-bold">InformaTrust</h1>
+                <p class="mt-2 text-center text-gray-300">Your shield against misinformation.</p>
+            </div>
+
+            <!-- Right Side: Form -->
+            <div class="p-8 md:p-12">
+                <h2 class="text-2xl font-bold text-[var(--primary-blue)]">InformaTrust</h2>
+                <h3 class="mt-4 text-3xl font-extrabold text-gray-900">Welcome Back to Clarity.</h3>
+                <p class="mt-2 text-gray-500">Log in to uncover the truth.</p>
+
+                <form id="login-form" class="mt-8 space-y-6">
+                    <div>
+                        <label for="email" class="sr-only">Email address</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary-blue)] focus:border-[var(--primary-blue)] transition" placeholder="Email address">
+                    </div>
+                    <div>
+                        <label for="password" class="sr-only">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary-blue)] focus:border-[var(--primary-blue)] transition" placeholder="Password">
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm">
+                            <a href="#" class="font-medium text-[var(--primary-blue)] hover:underline">Forgot Password?</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-[var(--primary-blue)] hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--primary-blue)] transition duration-150 ease-in-out">
+                            Login
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-1 gap-3">
+                        <button id="google-login-button" class="w-full inline-flex justify-center py-3 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            <img class="w-5 h-5" src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google logo">
+                            <span class="ml-2">Login with Google</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="mt-8 text-center text-sm text-gray-600">
+                    Don't have an account?
+                    <a href="#" class="font-medium text-[var(--primary-blue)] hover:underline">Sign Up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== DASHBOARD PAGE ========== -->
+    <div id="dashboard-page" class="hidden">
+        <div class="flex flex-col lg:flex-row min-h-screen bg-gray-100">
+            <!-- Main Content -->
+            <main class="flex-1 p-6 lg:p-10">
+                <header class="flex justify-between items-center mb-8">
+                    <div>
+                        <h1 class="text-4xl font-bold text-[var(--primary-blue)]">InformaTrust Dashboard</h1>
+                        <p class="text-gray-500 mt-1">Your hub for discerning truth in media.</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div id="user-info" class="text-right hidden">
+                            <p class="font-semibold text-gray-800" id="user-name"></p>
+                            <p class="text-sm text-gray-500" id="user-email"></p>
+                        </div>
+                        <button id="logout-button" class="bg-red-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-600 transition">Logout</button>
+                    </div>
+                </header>
+
+                <!-- A. The Detector -->
+                <section class="bg-white p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-800">Let's Find the Truth.</h2>
+                    <p class="text-gray-500 mt-2">Paste your news article text, or a URL to begin analysis.</p>
+                    <div class="mt-6">
+                        <textarea id="analysis-input" class="w-full h-48 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[var(--primary-blue)] transition duration-200" placeholder="Paste your news article text or URL here..."></textarea>
+                        <div class="flex flex-col sm:flex-row items-center justify-between mt-4">
+                            <a href="#" class="text-sm text-[var(--primary-blue)] hover:underline mb-4 sm:mb-0">
+                                or upload a file
+                            </a>
+                            <button id="analyze-button" class="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 font-semibold text-white bg-[var(--primary-blue)] rounded-lg hover:bg-opacity-90 transition-all duration-200 transform hover:scale-105 shadow-md">
+                                <i data-lucide="search" class="w-5 h-5"></i>
+                                <span id="analyze-button-text">Analyze Now</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- C. Media & Insights -->
+                <section class="mt-12">
+                    <h2 class="text-2xl font-bold text-gray-800">Thoughts on Disinformation</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-6">
+                        <!-- Card 1 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-shadow duration-300 group">
+                            <div class="relative">
+                                <img class="w-full h-48 object-cover" src="https://placehold.co/600x400/0A2A4E/FFFFFF?text=AI+Insights" alt="AI fighting misinformation">
+                                <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-40 transition-all duration-300"></div>
+                                <span class="absolute top-4 left-4 bg-white text-[var(--primary-blue)] px-3 py-1 text-xs font-bold rounded-full">ARTICLE</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-gray-900">How AI is Fighting Misinformation</h3>
+                                <p class="mt-2 text-gray-600 text-sm">Discover the cutting-edge algorithms that are helping to identify and flag false narratives online.</p>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-shadow duration-300 group">
+                             <div class="relative">
+                                <img class="w-full h-48 object-cover" src="https://placehold.co/600x400/198754/FFFFFF?text=Deepfakes" alt="Deepfake video">
+                                <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center">
+                                    <i data-lucide="play-circle" class="w-16 h-16 text-white opacity-80 group-hover:opacity-100 transition-opacity"></i>
+                                </div>
+                                <span class="absolute top-4 left-4 bg-white text-[var(--success-green)] px-3 py-1 text-xs font-bold rounded-full">VIDEO</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-gray-900">5 Ways to Spot a Deepfake Video</h3>
+                                <p class="mt-2 text-gray-600 text-sm">Learn the key visual and audio cues that can help you identify sophisticated deepfake content.</p>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-shadow duration-300 group">
+                             <div class="relative">
+                                <img class="w-full h-48 object-cover" src="https://placehold.co/600x400/DC3545/FFFFFF?text=Infographic" alt="Media literacy infographic">
+                                <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-40 transition-all duration-300"></div>
+                                <span class="absolute top-4 left-4 bg-white text-[var(--warning-red)] px-3 py-1 text-xs font-bold rounded-full">INFOGRAPHIC</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-gray-900">The Media Literacy Checklist</h3>
+                                <p class="mt-2 text-gray-600 text-sm">A quick and easy-to-understand visual guide for evaluating the credibility of any news source.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- D. Live News Sidebar -->
+            <aside class="w-full lg:w-96 bg-white border-l border-gray-200 p-6 lg:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500 live-dot"></span>
+                    </span>
+                    <h2 class="text-xl font-bold text-gray-800">Live News Feed</h2>
+                </div>
+                <div class="space-y-4 h-[calc(100vh-10rem)] overflow-y-auto news-feed pr-2">
+                    <!-- News Item -->
+                    <a href="#" target="_blank" class="flex items-start gap-4 p-3 rounded-lg hover:bg-gray-100 transition-colors">
+                        <img src="https://placehold.co/40x40/CCCCCC/FFFFFF?text=AP" class="w-10 h-10 rounded-md object-cover" alt="AP logo">
+                        <div>
+                            <p class="font-semibold text-sm leading-tight">Global markets react to new economic policy announcement.</p>
+                            <p class="text-xs text-gray-500 mt-1">Associated Press &bull; 5m ago</p>
+                        </div>
+                    </a>
+                    <!-- More news items can be added here -->
+                </div>
+            </aside>
+        </div>
+    </div>
+
+
+    <!-- ========== B. RESULT MODAL ========== -->
+    <div id="result-modal" class="modal fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
+        <div id="modal-content" class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden transform transition-all">
+            <!-- Authentic News Result -->
+            <div id="authentic-result" class="hidden">
+                <div class="border-t-8 border-[var(--success-green)] p-8 text-center">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-12 h-12 text-[var(--success-green)]"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Likely Authentic</h2>
+                    <p class="text-gray-600 mt-2">Our analysis indicates this content is from a credible source.</p>
+                    <div class="mt-6">
+                        <p class="text-sm font-medium text-gray-500 mb-1">Confidence Score: <span id="authentic-score"></span></p>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div id="authentic-progress" class="bg-[var(--success-green)] h-2.5 rounded-full progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-6">
+                    <h3 class="font-semibold text-gray-800">Key Reasons:</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-[var(--success-green)] mr-2 mt-0.5 flex-shrink-0"></i>Source is highly reputable.</li>
+                        <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-[var(--success-green)] mr-2 mt-0.5 flex-shrink-0"></i>Corroborated by multiple trusted outlets.</li>
+                        <li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 text-[var(--success-green)] mr-2 mt-0.5 flex-shrink-0"></i>Factual and neutral language used.</li>
+                    </ul>
+                    <button class="modal-close-button w-full mt-6 py-2.5 px-4 bg-[var(--primary-blue)] text-white font-semibold rounded-lg hover:bg-opacity-90 transition">
+                        View Sources
+                    </button>
+                </div>
+            </div>
+
+            <!-- Fake News Result -->
+            <div id="fake-result" class="hidden">
+                 <div class="border-t-8 border-[var(--warning-red)] p-8 text-center">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center">
+                            <i data-lucide="shield-x" class="w-12 h-12 text-[var(--warning-red)]"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Potentially False Information</h2>
+                    <p class="text-gray-600 mt-2">Our analysis indicates this content may be unreliable.</p>
+                    <div class="mt-6">
+                        <p class="text-sm font-medium text-gray-500 mb-1">Confidence Score: <span id="fake-score"></span> Likely False</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div id="fake-progress" class="bg-[var(--warning-red)] h-2.5 rounded-full progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-6">
+                    <h3 class="font-semibold text-gray-800">Key Reasons:</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start"><i data-lucide="x-circle" class="w-4 h-4 text-[var(--warning-red)] mr-2 mt-0.5 flex-shrink-0"></i>Source has low credibility.</li>
+                        <li class="flex items-start"><i data-lucide="x-circle" class="w-4 h-4 text-[var(--warning-red)] mr-2 mt-0.5 flex-shrink-0"></i>Sensationalist language detected.</li>
+                        <li class="flex items-start"><i data-lucide="x-circle" class="w-4 h-4 text-[var(--warning-red)] mr-2 mt-0.5 flex-shrink-0"></i>No corroborating reports found.</li>
+                    </ul>
+                    <button class="modal-close-button w-full mt-6 py-2.5 px-4 bg-[var(--primary-blue)] text-white font-semibold rounded-lg hover:bg-opacity-90 transition">
+                        Learn About Media Literacy
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CHATBOT ========== -->
+    <div id="chatbot-container">
+        <div id="chatbot-window" class="hidden">
+            <div class="chat-header">InformaTrust Assistant</div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-message bot-message">
+                    Hello! How can I assist you with your questions about media literacy and disinformation?
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Ask a question...">
+                <button id="chat-send-button" class="chat-send-button">Send</button>
+            </div>
+        </div>
+        <button id="chatbot-toggle">
+            <i data-lucide="message-circle" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js" defer></script>
+
+</body>
+</html>
+
